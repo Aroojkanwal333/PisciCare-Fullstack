@@ -1,0 +1,201 @@
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pisci {
+  font-weight: 900;
+  font-size: 4.5rem;
+  letter-spacing: 3px;
+  line-height: 0.8;
+  color: #b9975a; /* Original orange INSIDE letters */
+  
+  /* BLACK STROKE OUTSIDE letters - using SVG-like stroke effect */
+  -webkit-text-stroke: 2px #000000; /* Black stroke AROUND letters */
+  -webkit-text-fill-color: #b9975a; /* Orange fill INSIDE letters */
+  paint-order: stroke fill;
+  
+  /* Optional: Add a subtle shadow for depth */
+  filter: drop-shadow(0 0 5px rgba(185, 151, 90, 0.4));
+}
+
+.care {
+  font-weight: 900;
+  font-size: 4.5rem;
+  letter-spacing: 3px;
+  line-height: 0.8;
+  margin-top: -2px;
+  color: #b9975a; /* Original orange INSIDE letters */
+  
+  /* BLACK STROKE OUTSIDE letters - using SVG-like stroke effect */
+  -webkit-text-stroke: 2px #000000; /* Black stroke AROUND letters */
+  -webkit-text-fill-color: #b9975a; /* Orange fill INSIDE letters */
+  paint-order: stroke fill;
+  
+  /* Optional: Add a subtle shadow for depth */
+  filter: drop-shadow(0 0 5px rgba(185, 151, 90, 0.4));
+}
+
+.logo-subtitle {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-shadow: 
+    0 0 5px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(185, 151, 90, 0.3);
+}
+
+/* Circular text container */
+.circular-text-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circular-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* CIRCULAR TEXT - Orange fill with black stroke (already correct) */
+.circular-svg text {
+  fill: #b9975a !important; /* Orange fill INSIDE letters */
+  font-size: 38px !important;
+  letter-spacing: 6px !important;
+  font-weight: 700 !important;
+  
+  /* BLACK STROKE OUTSIDE letters */
+  paint-order: stroke;
+  stroke: #000000; /* Black stroke */
+  stroke-width: 3; /* Stroke thickness */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  
+  /* Optional glow */
+  filter: drop-shadow(0 0 5px rgba(185, 151, 90, 0.4));
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .logo-container {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .pisci, .care {
+    font-size: 3.8rem;
+    letter-spacing: 2.5px;
+    -webkit-text-stroke: 1.5px #000000; /* Thinner stroke on smaller screens */
+  }
+  
+  .circular-svg text {
+    font-size: 32px !important;
+    letter-spacing: 5px !important;
+    stroke-width: 2.5;
+  }
+  
+  .logo-subtitle {
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    bottom: -35px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-container {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .pisci, .care {
+    font-size: 3.2rem;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1.2px #000000;
+  }
+  
+  .circular-svg text {
+    font-size: 28px !important;
+    letter-spacing: 4px !important;
+    stroke-width: 2;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 1.2px;
+    bottom: -30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-container {
+    width: 240px;
+    height: 240px;
+  }
+  
+  .pisci, .care {
+    font-size: 2.8rem;
+    letter-spacing: 1.5px;
+    -webkit-text-stroke: 1px #000000;
+  }
+  
+  .circular-svg text {
+    font-size: 24px !important;
+    letter-spacing: 3px !important;
+    stroke-width: 1.5;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    bottom: -25px;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 320px) {
+  .logo-container {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .pisci, .care {
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 0.8px #000000;
+  }
+  
+  .circular-svg text {
+    font-size: 20px !important;
+    letter-spacing: 2px !important;
+    stroke-width: 1;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.8px;
+    bottom: -20px;
+  }
+}

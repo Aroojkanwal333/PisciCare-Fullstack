@@ -1,0 +1,338 @@
+/* HOME.CSS - TAGLINE WITH EFFECTS */
+
+.home-container {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Image Styling */
+.home-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* TEXT SHADOW ONLY APPROACH - NO DARK OVERLAY */
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent; /* Removed dark overlay */
+  z-index: -1;
+}
+
+/* Main Content */
+.home-content {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 60px;
+}
+
+.home-center {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* PisciCare Container */
+.piscicare-container {
+  margin-bottom: 60px;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Tagline Container */
+.tagline-container {
+  position: relative;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Tagline Styling - WITH BLACK STROKE */
+.tagline {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.5px;
+  position: relative;
+  display: inline-block;
+  
+  /* Remove old text-shadow and replace with black stroke */
+  text-shadow: none;
+}
+
+/* Highlight important words */
+.tagline::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #b9975a 20%, 
+    #b9975a 80%, 
+    transparent 100%);
+  opacity: 0.9; /* Increased opacity */
+  border-radius: 2px;
+  box-shadow: 0 0 15px rgba(185, 151, 90, 0.5); /* Added shadow to underline */
+}
+
+/* Typing Cursor */
+.typing-cursor {
+  font-size: 3rem;
+  color: #b9975a;
+  font-weight: 300;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  /* Black stroke for cursor too */
+  -webkit-text-stroke: 1.5px #000000;
+  text-shadow: 0 0 10px rgba(185, 151, 90, 0.6);
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Footer */
+.home-footer {
+  background: rgba(10, 20, 30, 0.9); /* Semi-transparent background */
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 2px solid rgba(185, 151, 90, 0.5); /* Brighter border */
+  backdrop-filter: blur(10px); /* Increased blur */
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  margin-bottom: 15px;
+}
+
+.footer-pisci {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 2px;
+  /* Black stroke for footer */
+  -webkit-text-stroke: 1px #000000;
+  text-shadow: 
+    0 0 8px rgba(185, 151, 90, 0.4);
+}
+
+.footer-care {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #b9975a;
+  letter-spacing: 2px;
+  /* Black stroke for footer */
+  -webkit-text-stroke: 1px #000000;
+  text-shadow: 
+    0 0 10px rgba(185, 151, 90, 0.5);
+}
+
+.footer-tagline {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.95); /* Brighter text */
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+  /* Black stroke for tagline */
+  -webkit-text-stroke: 0.5px #000000;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Word Highlighting Effect - WITH BLACK STROKE */
+.tagline-word {
+  position: relative;
+  transition: all 0.3s ease;
+  display: inline-block;
+  
+  /* BLACK STROKE for all words */
+  -webkit-text-stroke: 1.5px #000000;
+  -webkit-text-fill-color: white; /* White fill for normal words */
+  paint-order: stroke fill;
+}
+
+.tagline-word.highlighted {
+  -webkit-text-fill-color: #b9975a; /* Orange fill for highlighted words */
+  text-shadow: 
+    0 0 15px rgba(185, 151, 90, 0.8),  /* Orange glow */
+    0 0 25px rgba(185, 151, 90, 0.5);   /* Outer orange glow */
+  transform: translateY(-2px);
+}
+
+.tagline-word.highlighted::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px; /* Slightly thicker */
+  background: #b9975a;
+  border-radius: 2px;
+  animation: pulseLine 0.8s ease-in-out;
+  box-shadow: 
+    0 0 10px rgba(185, 151, 90, 0.7), /* Orange glow */
+    0 0 20px rgba(185, 151, 90, 0.4); /* Outer glow */
+}
+
+@keyframes pulseLine {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(1.2); opacity: 0.9; } /* More pronounced pulse */
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+
+@media (max-width: 992px) {
+  .tagline {
+    font-size: 2.3rem;
+  }
+  
+  .tagline-word {
+    -webkit-text-stroke: 1.2px #000000;
+  }
+  
+  .typing-cursor {
+    font-size: 2.5rem;
+    right: -25px;
+    -webkit-text-stroke: 1.2px #000000;
+  }
+  
+  .footer-pisci, .footer-care {
+    -webkit-text-stroke: 0.8px #000000;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-content {
+    padding: 80px 15px 40px;
+  }
+  
+  .piscicare-container {
+    margin-bottom: 40px;
+  }
+  
+  .tagline {
+    font-size: 1.9rem;
+  }
+  
+  .tagline-word {
+    -webkit-text-stroke: 1px #000000;
+  }
+  
+  .typing-cursor {
+    font-size: 2rem;
+    right: -20px;
+    -webkit-text-stroke: 1px #000000;
+  }
+  
+  .tagline-container {
+    min-height: 100px;
+  }
+  
+  .footer-pisci,
+  .footer-care {
+    font-size: 1.5rem;
+    -webkit-text-stroke: 0.7px #000000;
+  }
+  
+  .footer-tagline {
+    font-size: 0.9rem;
+    -webkit-text-stroke: 0.4px #000000;
+  }
+}
+
+@media (max-width: 576px) {
+  .tagline {
+    font-size: 1.6rem;
+  }
+  
+  .tagline-word {
+    -webkit-text-stroke: 0.8px #000000;
+  }
+  
+  .typing-cursor {
+    font-size: 1.7rem;
+    right: -15px;
+    -webkit-text-stroke: 0.8px #000000;
+  }
+  
+  .tagline-container {
+    min-height: 80px;
+  }
+  
+  .home-footer {
+    padding: 25px 15px;
+  }
+  
+  .tagline::after {
+    height: 2px;
+    opacity: 0.8;
+  }
+  
+  .footer-pisci, .footer-care {
+    -webkit-text-stroke: 0.6px #000000;
+  }
+}
+
+@media (max-width: 400px) {
+  .tagline {
+    font-size: 1.4rem;
+  }
+  
+  .tagline-word {
+    -webkit-text-stroke: 0.6px #000000;
+  }
+  
+  .typing-cursor {
+    font-size: 1.5rem;
+    right: -12px;
+    -webkit-text-stroke: 0.6px #000000;
+  }
+  
+  .piscicare-container {
+    margin-bottom: 30px;
+  }
+  
+  .footer-pisci, .footer-care {
+    -webkit-text-stroke: 0.5px #000000;
+  }
+  
+  .footer-tagline {
+    -webkit-text-stroke: 0.3px #000000;
+  }
+}

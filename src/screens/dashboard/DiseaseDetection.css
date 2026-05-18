@@ -1,0 +1,807 @@
+/* DiseaseDetection.css - CLEAN & PROFESSIONAL VERSION */
+
+.disease-detection {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c2b4b 0%, #1a3b5a 100%);
+  padding: 20px;
+}
+
+/* Header Styles */
+.detection-header {
+  background: linear-gradient(135deg, rgba(14, 46, 71, 0.95) 0%, rgba(26, 47, 63, 0.95) 100%);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(185, 151, 90, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.header-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: rgb(177, 137, 34);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-content p {
+  color: rgba(175, 130, 31, 0.95);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+/* Main Layout */
+.main-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 1200px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card Styles */
+.upload-card,
+.results-card,
+.species-guide-card,
+.history-card {
+  background: rgba(12, 32, 55, 0.95);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(185, 151, 90, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-header h2 {
+  font-size: 22px;
+  color: rgb(174, 143, 40);
+  margin: 0;
+}
+
+.header-icon {
+  font-size: 24px;
+  color: #b9975a;
+}
+
+/* Upload Area */
+.upload-area {
+  margin: 25px 0;
+}
+
+.drop-zone {
+  border: 3px dashed rgba(185, 151, 90, 0.3);
+  border-radius: 12px;
+  padding: 50px 20px;
+  text-align: center;
+  background: rgba(10, 25, 47, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  border-color: rgba(185, 151, 90, 0.5);
+  background: rgba(10, 25, 47, 0.7);
+}
+
+.drop-zone input {
+  display: none;
+}
+
+.drop-label {
+  display: block;
+  cursor: pointer;
+}
+
+.drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.drop-icon {
+  font-size: 48px;
+  color: rgba(185, 151, 90, 0.7);
+}
+
+.drop-content h3 {
+  font-size: 18px;
+  color: white;
+  margin: 0;
+}
+
+.drop-content p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin: 0;
+}
+
+.fish-types {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.fish-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fish-badge.silver { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+.fish-badge.rohu { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+.fish-badge.mahseer { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+.fish-badge.sole { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+
+/* Image Preview */
+.image-container {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.preview-image {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 250px;
+  object-fit: cover;
+  border: 2px solid rgba(185, 151, 90, 0.3);
+}
+
+.image-actions {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.remove-btn {
+  background: rgba(231, 76, 60, 0.9);
+  color: white;
+}
+
+.remove-btn:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #b9975a 0%, #de8f40 100%);
+  color: white;
+}
+
+.primary-btn:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(185, 151, 90, 0.3);
+}
+
+.primary-btn.disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: rgba(52, 152, 219, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.secondary-btn:hover {
+  background: rgba(52, 152, 219, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Demo Note */
+.demo-note {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid rgba(243, 156, 18, 0.2);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-note strong {
+  color: #f39c12;
+}
+
+/* Results Section */
+.results-content {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.disease-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.disease-title {
+  flex: 1;
+  min-width: 250px;
+}
+
+.disease-title h3 {
+  font-size: 24px;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.species-label {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+}
+
+.confidence-indicator {
+  width: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.confidence-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 8px;
+  transition: width 1s ease;
+}
+
+.confidence-indicator.high .confidence-bar { background: rgba(46, 204, 113, 0.3); }
+.confidence-indicator.medium .confidence-bar { background: rgba(241, 196, 15, 0.3); }
+.confidence-indicator.low .confidence-bar { background: rgba(231, 76, 60, 0.3); }
+
+.confidence-text {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.severity-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.severity-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.severity-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.severity-critical { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+.severity-high { background: rgba(230, 126, 34, 0.2); color: #e67e22; }
+.severity-medium { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+.severity-low { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+
+/* Results Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.info-box {
+  background: rgba(10, 25, 47, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-box h4 {
+  font-size: 16px;
+  color: #b9975a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.symptoms-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.symptom-bullet {
+  width: 6px;
+  height: 6px;
+  background: #e74c3c;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.treatment-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treatment-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-number {
+  width: 24px;
+  height: 24px;
+  background: #b9975a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.report-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Empty Results */
+.empty-results {
+  text-align: center;
+  padding: 50px 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-icon {
+  font-size: 64px;
+  color: rgba(185, 151, 90, 0.3);
+  margin-bottom: 20px;
+}
+
+.empty-results h3 {
+  font-size: 20px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.empty-results p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.sub-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Species Guide */
+.guide-intro {
+  background: rgba(10, 25, 47, 0.5);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border-left: 4px solid #b9975a;
+}
+
+.guide-intro p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+.species-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.species-guide-card-item {
+  background: rgba(20, 40, 60, 0.7);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid var(--species-color, #3498db);
+  transition: all 0.3s ease;
+}
+
+.species-guide-card-item:hover {
+  transform: translateY(-3px);
+  background: rgba(20, 40, 60, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.species-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.species-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  background: rgba(var(--species-color, 52, 152, 219), 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.species-emoji {
+  font-size: 28px;
+  filter: brightness(1.2);
+}
+
+.species-title {
+  flex: 1;
+}
+
+.species-title h3 {
+  font-size: 18px;
+  color: white;
+  margin: 0 0 5px 0;
+}
+
+.risk-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.risk-high { background: rgba(231, 76, 60, 0.3); color: #e74c3c; }
+.risk-moderate { background: rgba(241, 196, 15, 0.3); color: #f1c40f; }
+.risk-critical { background: rgba(155, 89, 182, 0.3); color: #9b59b6; }
+
+/* YEH WALA SECTION FIX KARO - Temperature, Risk Level, pH Range ka text white hoga */
+.species-conditions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.condition-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.condition-icon {
+  font-size: 18px;
+  color: #ffffff; /* WHITE */
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.condition-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.condition-label {
+  font-size: 12px;
+  color: #ffffff !important; /* WHITE */
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.condition-value {
+  font-size: 14px;
+  color: #ffffff !important; /* WHITE */
+  font-weight: 600;
+}
+
+.diseases-section h4,
+.treatments-section h4 {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.diseases-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.disease-tag {
+  background: rgba(231, 76, 60, 0.25);
+  color: #e74c3c;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.treatments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treatment-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0.9;
+}
+
+.treatment-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.guide-footer {
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(10, 25, 47, 0.5);
+  border-radius: 10px;
+  border-left: 4px solid #2ecc71;
+}
+
+.guide-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* History Section */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-item {
+  background: rgba(10, 25, 47, 0.5);
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 3px solid #b9975a;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  background: rgba(10, 25, 47, 0.7);
+  transform: translateX(5px);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.history-disease h4 {
+  font-size: 16px;
+  color: white;
+  margin: 0 0 5px 0;
+}
+
+.history-species {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-confidence {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.history-confidence.high {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+}
+
+.history-confidence.medium {
+  background: rgba(241, 196, 15, 0.2);
+  color: #f1c40f;
+}
+
+.history-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.history-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-severity {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.history-time {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .disease-detection {
+    padding: 15px;
+  }
+  
+  .detection-header {
+    padding: 20px;
+  }
+  
+  .header-content h1 {
+    font-size: 24px;
+  }
+  
+  .main-container {
+    gap: 15px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+  
+  .disease-header {
+    flex-direction: column;
+  }
+  
+  .confidence-indicator {
+    width: 100%;
+  }
+  
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .species-conditions {
+    grid-template-columns: 1fr;
+  }
+}

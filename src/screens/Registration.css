@@ -1,0 +1,494 @@
+/* REGISTRATION PAGE CSS - COMPLETE WITH HOVER EFFECTS */
+
+/* Registration Container */
+.register-container {
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.bg-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.296);
+}
+
+/* Main Registration Box - COMPACT with hover effect */
+.Reg-box {
+  position: relative;
+  width: 90%;
+  max-width: 900px; /* More compact */
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 25px;
+  border: 4px solid rgba(222, 143, 64, 0.7);
+  box-shadow: 0px 0px 30px rgba(222, 143, 64, 0.7);
+  text-align: center;
+  z-index: 2;
+  
+  /* HOVER TRANSITION */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT FOR REGISTRATION BOX */
+.Reg-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0px 0px 40px rgba(222, 143, 64, 0.8),
+    0 15px 35px rgba(0, 0, 0, 0.4);
+  border-color: rgba(222, 143, 64, 0.8);
+}
+
+/* Custom scrollbar */
+.Reg-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.Reg-box::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.Reg-box::-webkit-scrollbar-thumb {
+  background: rgba(222, 143, 64, 0.5);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.Reg-box:hover::-webkit-scrollbar-thumb {
+  background: rgba(222, 143, 64, 0.7);
+}
+
+/* Registration Title with hover effect */
+.register-title {
+  background: rgba(222, 143, 64, 0.7);
+  padding: 10px 25px;
+  width: 180px;
+  border-radius: 70px;
+  color: white;
+  font-size: 20px;
+  margin: 0 auto 25px auto; /* Centered */
+  border: 4px solid rgba(222, 143, 64, 0.7);
+  box-shadow: 0px 0px 15px rgba(222, 143, 64, 0.7);
+  font-family: Arial, Helvetica, sans-serif;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.Reg-box:hover .register-title {
+  background: rgba(222, 143, 64, 0.8);
+  transform: scale(1.05);
+  box-shadow: 0px 0px 20px rgba(222, 143, 64, 0.8);
+}
+
+/* Form Layout */
+.register-form {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.left-section, .right-section {
+  flex: 1;
+  min-width: 300px;
+  padding: 10px;
+}
+
+/* Section Titles */
+.title {
+  color: #c79968;
+  text-align: left;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.Reg-box:hover .title {
+  color: rgba(222, 143, 64, 0.9);
+}
+
+/* Input Groups - FLOATING LABELS FIXED */
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+/* Input Fields - UPDATED FOR BETTER LABEL POSITIONING */
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 15px 12px 5px 12px; /* Changed padding for floating labels */
+  margin-top: 5px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  background: none;
+  outline: none;
+  color: white;
+  resize: none;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.input-group textarea {
+  min-height: 80px;
+  font-family: inherit;
+  padding-top: 20px; /* Extra padding for textarea */
+}
+
+/* Labels - IMPROVED FOR FLOATING EFFECT */
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 50%; /* Centered vertically */
+  transform: translateY(-50%); /* Perfect centering */
+  color: #faf3f3;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Enhanced input styles when box is hovered */
+.Reg-box:hover .input-group input,
+.Reg-box:hover .input-group textarea {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Focus States - ENHANCED */
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: rgba(222, 143, 64, 0.9);
+  box-shadow: 0 0 8px rgba(222, 143, 64, 0.3);
+}
+
+.Reg-box:hover .input-group input:focus,
+.Reg-box:hover .input-group textarea:focus {
+  border-color: rgba(222, 143, 64, 1);
+  box-shadow: 0 0 10px rgba(222, 143, 64, 0.5);
+}
+
+/* Floating Labels - FIXED AND IMPROVED */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+  top: 5px; /* Moves to top when active */
+  transform: translateY(0); /* Reset transform */
+  font-size: 12px;
+  color: rgba(222, 143, 64, 0.9);
+  padding: 0 5px;
+  background: rgba(0, 0, 0, 0.5); /* Background for better readability */
+  border-radius: 3px;
+}
+
+.Reg-box:hover .input-group input:focus + label,
+.Reg-box:hover .input-group input:not(:placeholder-shown) + label,
+.Reg-box:hover .input-group textarea:focus + label,
+.Reg-box:hover .input-group textarea:not(:placeholder-shown) + label {
+  color: rgba(222, 143, 64, 1);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Button Wrapper */
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.3s ease;
+}
+
+.Reg-box:hover .button-wrapper {
+  border-top-color: rgba(222, 143, 64, 0.3);
+}
+
+/* Register Button - ELEGANT */
+.register-btn {
+  width: 250px;
+  padding: 14px;
+  background: rgba(222, 143, 64, 0.8);
+  color: white;
+  border: none;
+  border-radius: 70px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.register-btn:hover {
+  background: rgba(222, 143, 64, 0.95);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(222, 143, 64, 0.4);
+}
+
+.register-btn:hover::before {
+  left: 100%;
+}
+
+.register-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Enhanced button when box is hovered */
+.Reg-box:hover .register-btn {
+  box-shadow: 0 5px 15px rgba(222, 143, 64, 0.3);
+}
+
+/* ============ MEDIA QUERIES ============ */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .Reg-box {
+    max-width: 800px;
+    padding: 25px;
+  }
+  
+  .register-form {
+    gap: 20px;
+  }
+  
+  .left-section, .right-section {
+    min-width: 280px;
+  }
+  
+  .register-title {
+    width: 160px;
+    font-size: 18px;
+    padding: 8px 20px;
+  }
+  
+  /* Reduce hover effect on tablet */
+  .Reg-box:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Tablets in portrait */
+@media (max-width: 768px) {
+  .Reg-box {
+    width: 95%;
+    max-width: 600px;
+    padding: 20px;
+    max-height: 90vh;
+  }
+  
+  /* Reduce hover effect */
+  .Reg-box:hover {
+    transform: translateY(-2px);
+  }
+  
+  .register-form {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .left-section, .right-section {
+    width: 100%;
+    padding: 0;
+  }
+  
+  .register-title {
+    margin: 0 auto 20px auto;
+    width: 150px;
+    font-size: 17px;
+  }
+  
+  .Reg-box:hover .register-title {
+    transform: scale(1.03);
+  }
+  
+  .title {
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  
+  .register-btn {
+    width: 220px;
+    padding: 12px;
+    font-size: 17px;
+  }
+  
+  .register-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 576px) {
+  .register-container {
+    padding: 15px;
+  }
+  
+  .Reg-box {
+    padding: 15px;
+    max-height: 85vh;
+  }
+  
+  /* Minimal hover on mobile */
+  .Reg-box:hover {
+    transform: translateY(-1px);
+  }
+  
+  .register-title {
+    width: 140px;
+    font-size: 16px;
+    padding: 7px 15px;
+    margin-bottom: 15px;
+  }
+  
+  .Reg-box:hover .register-title {
+    transform: scale(1.02);
+  }
+  
+  .title {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  .input-group {
+    margin-bottom: 20px;
+  }
+  
+  .input-group input,
+  .input-group textarea {
+    padding: 13px 10px 3px 10px; /* Adjusted for mobile */
+    font-size: 15px;
+  }
+  
+  .input-group label {
+    font-size: 14px;
+  }
+  
+  .input-group input:focus + label,
+  .input-group input:not(:placeholder-shown) + label,
+  .input-group textarea:focus + label,
+  .input-group textarea:not(:placeholder-shown) + label {
+    font-size: 11px;
+    top: 3px;
+  }
+  
+  .register-btn {
+    width: 200px;
+    padding: 11px;
+    font-size: 16px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .Reg-box {
+    padding: 12px;
+    max-height: 90vh;
+  }
+  
+  .register-title {
+    width: 130px;
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+  
+  .title {
+    font-size: 15px;
+  }
+  
+  .input-group input,
+  .input-group textarea {
+    padding: 12px 9px 2px 9px; /* Adjusted for small phones */
+    font-size: 14px;
+  }
+  
+  .input-group input:focus + label,
+  .input-group input:not(:placeholder-shown) + label,
+  .input-group textarea:focus + label,
+  .input-group textarea:not(:placeholder-shown) + label {
+    font-size: 10px;
+    top: 2px;
+  }
+  
+  .register-btn {
+    width: 180px;
+    padding: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 700px) and (orientation: landscape) {
+  .Reg-box {
+    max-height: 80vh;
+    padding: 15px;
+  }
+  
+  .title {
+    margin-top: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .register-title {
+    margin-bottom: 15px;
+  }
+  
+  /* Minimal hover on landscape */
+  .Reg-box:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Short screens */
+@media (max-height: 600px) {
+  .Reg-box {
+    max-height: 75vh;
+    padding: 12px;
+  }
+  
+  .input-group {
+    margin-bottom: 12px;
+  }
+  
+  .input-group input,
+  .input-group textarea {
+    padding: 10px 8px 2px 8px; /* Adjusted for short screens */
+  }
+  
+  /* No hover effect on very short screens */
+  .Reg-box:hover {
+    transform: none;
+  }
+}

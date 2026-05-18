@@ -1,0 +1,42 @@
+/* DashboardLayout.css */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(
+      135deg,
+      rgba(14, 46, 71, 0.95),
+      rgba(26, 26, 46, 0.95)
+    );
+  }
+  
+  .dashboard-main-content {
+    flex: 1;
+    margin-left: 250px; /* Same as sidebar width */
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 100vh;
+    width: calc(100% - 250px);
+  }
+  
+  /* Responsive for mobile sidebar */
+  @media (max-width: 768px) {
+    .dashboard-main-content {
+      margin-left: 70px;
+      width: calc(100% - 70px);
+      padding: 15px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .dashboard-main-content {
+      margin-left: 60px;
+      width: calc(100% - 60px);
+      padding: 10px;
+    }
+  }
+  
+  /* Ensure all dashboard components fill the space */
+  .dashboard-main-content > * {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+  }
